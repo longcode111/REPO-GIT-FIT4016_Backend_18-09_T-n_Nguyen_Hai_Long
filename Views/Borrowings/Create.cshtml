@@ -1,0 +1,43 @@
+@model LibraryWeb.Models.Borrowing
+
+<div class="container">
+    <h2 class="mt-4">Tạo mới lượt mượn</h2>
+    <hr />
+    <form asp-action="Create" method="post" class="col-md-6">
+        <div class="mb-3">
+            <label class="form-label">Chọn sách</label>
+            <select asp-for="book_id" class="form-control" 
+                    asp-items="@(new SelectList(ViewBag.Books, "id", "title"))">
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Họ và tên người mượn</label>
+            <input asp-for="borrower_name" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Số điện thoại</label>
+            <input asp-for="borrower_phone" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email (Duy nhất)</label>
+            <input asp-for="borrower_email" class="form-control" type="email" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Ngày mượn</label>
+            <input asp-for="borrow_date" class="form-control" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Ngày hẹn trả</label>
+            <input asp-for="due_date" class="form-control" type="date" value="@DateTime.Now.AddDays(14).ToString("yyyy-MM-dd")" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Trạng thái</label>
+            <select asp-for="status" class="form-control">
+                <option value="Borrowed">Borrowed</option>
+                <option value="Returned">Returned</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Lưu lượt mượn</button>
+        <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+    </form>
+</div>

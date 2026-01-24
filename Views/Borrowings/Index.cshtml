@@ -1,0 +1,35 @@
+@model IEnumerable<LibraryWeb.Models.Borrowing>
+
+<div class="container mt-4">
+    <h2>Danh sách lượt mượn sách</h2>
+    <a asp-action="Create" class="btn btn-primary mb-3">Tạo lượt mượn mới</a>
+
+    <table class="table table-hover table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Sách</th>
+                <th>Người mượn</th>
+                <th>Email</th>
+                <th>Ngày mượn</th>
+                <th>Hạn trả</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model) {
+                <tr>
+                    <td>@item.book?.title</td>
+                    <td>@item.borrower_name</td>
+                    <td>@item.borrower_email</td>
+                    <td>@item.borrow_date.ToShortDateString()</td>
+                    <td>@item.due_date.ToShortDateString()</td>
+                    <td>
+                        <a asp-action="Delete" asp-route-id="@item.id" 
+                           class="btn btn-danger btn-sm" 
+                           onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
